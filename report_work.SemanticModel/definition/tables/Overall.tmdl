@@ -1,0 +1,47 @@
+/// Post-launch headline metrics from the validated Night Owl analysis.
+table Overall
+	lineageTag: 64a95d68-5549-4e96-99e7-647ae917fdd7
+
+	/// Delivered orders since the 28 Sep 2026 launch.
+	measure 'Delivered Orders' = SUM ( Overall[DeliveredOrders] )
+		formatString: #,0
+		lineageTag: 2bc3d71f-5fa0-49fe-9162-80972645c4bb
+
+	/// Net delivered GMV after linked refunds.
+	measure 'Net GMV' = SUM ( Overall[NetGMV] )
+		formatString: ₹#,0
+		lineageTag: 09b51b95-fc9f-4b0e-ac86-c2a1c00380b3
+
+	/// Share of delivered orders placed in the night period.
+	measure 'Night Share' = DIVIDE ( MAX ( Overall[NightSharePct] ), 100 )
+		formatString: 0.00%
+		lineageTag: 7e8eda86-b9c2-4f21-bae4-2be88999f81f
+
+	column DeliveredOrders
+		dataType: int64
+		lineageTag: 05516d42-e041-4a46-a4da-5a708554c100
+		summarizeBy: sum
+		sourceColumn: DeliveredOrders
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetGMV
+		dataType: double
+		lineageTag: 7aadd16e-052d-41d9-b0b6-a1e413275f95
+		summarizeBy: sum
+		sourceColumn: NetGMV
+
+		annotation SummarizationSetBy = Automatic
+
+	column NightSharePct
+		dataType: double
+		lineageTag: 0d94df5d-38c6-455d-b71e-f7ca0bfd3997
+		summarizeBy: max
+		sourceColumn: NightSharePct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Overall = m
+		mode: import
+		source = #table(type table [DeliveredOrders = Int64.Type, NetGMV = number, NightSharePct = number], {{316981, 95121024.41, 16.89}})
+

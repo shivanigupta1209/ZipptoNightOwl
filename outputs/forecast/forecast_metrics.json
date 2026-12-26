@@ -1,0 +1,21 @@
+{
+  "model": "small univariate-per-city LSTM with weekday and city indicators",
+  "training_days": 42,
+  "validation_days": 14,
+  "forecast_days": 28,
+  "seed": 7,
+  "epochs": 60,
+  "metrics_orders_per_city_day": {
+    "lstm": {
+      "mae": 9.410714285714286,
+      "rmse": 12.902795931779393,
+      "wape_pct": 7.417311752287122
+    },
+    "seasonal_naive": {
+      "mae": 9.660714285714286,
+      "rmse": 13.44233716923618,
+      "wape_pct": 7.614356087262491
+    }
+  },
+  "caution": "Only eight post-launch weeks are available. Treat this as exploratory and prefer the seasonal baseline if it scores better."
+}

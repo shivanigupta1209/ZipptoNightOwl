@@ -1,0 +1,45 @@
+/// Day and night AOV, on-time, contribution, and refund rate from answers.md.
+table PeriodMetrics
+	lineageTag: a5f16574-7978-4eba-84f5-65f6311cc1af
+
+	column Period
+		dataType: string
+		lineageTag: fde29b73-d0ab-4bca-8f17-5887da293ce4
+		sourceColumn: Period
+
+	column AOV
+		dataType: double
+		lineageTag: 7ff222ec-316f-428b-a5e7-fd41f43a324e
+		summarizeBy: sum
+		sourceColumn: AOV
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnTimePct
+		dataType: double
+		lineageTag: 6366e979-633e-4c1c-a1c1-016a6308dee9
+		summarizeBy: sum
+		sourceColumn: OnTimePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContributionPerOrder
+		dataType: double
+		lineageTag: e937dd16-037c-4d7c-9774-1ff723bc8e48
+		summarizeBy: sum
+		sourceColumn: ContributionPerOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column RefundPct
+		dataType: double
+		lineageTag: 439cb222-f514-4f7b-a556-f424860e971d
+		summarizeBy: sum
+		sourceColumn: RefundPct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PeriodMetrics = m
+		mode: import
+		source = #table(type table [Period = text, AOV = number, OnTimePct = number, ContributionPerOrder = number, RefundPct = number], {{"day", 575.3, 66.58, 97.17, 1.81}, {"night", 475.08, 80.31, -21.52, 2.72}})
+

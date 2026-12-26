@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "10000000000000000005",
+  "position": {
+    "x": 32,
+    "y": 704,
+    "z": 5000,
+    "height": 340,
+    "width": 1856,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PeriodMetrics"
+                    }
+                  },
+                  "Property": "Period"
+                }
+              },
+              "queryRef": "PeriodMetrics.Period",
+              "nativeQueryRef": "Period"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PeriodMetrics"
+                    }
+                  },
+                  "Property": "AOV"
+                }
+              },
+              "queryRef": "PeriodMetrics.AOV",
+              "nativeQueryRef": "AOV"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PeriodMetrics"
+                    }
+                  },
+                  "Property": "OnTimePct"
+                }
+              },
+              "queryRef": "PeriodMetrics.OnTimePct",
+              "nativeQueryRef": "On-time %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PeriodMetrics"
+                    }
+                  },
+                  "Property": "RefundPct"
+                }
+              },
+              "queryRef": "PeriodMetrics.RefundPct",
+              "nativeQueryRef": "Refund %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PeriodMetrics"
+                    }
+                  },
+                  "Property": "ContributionPerOrder"
+                }
+              },
+              "queryRef": "PeriodMetrics.ContributionPerOrder",
+              "nativeQueryRef": "Contribution / order"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Day and night operating detail'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

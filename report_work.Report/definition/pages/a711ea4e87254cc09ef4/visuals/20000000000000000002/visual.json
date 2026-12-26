@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "20000000000000000002",
+  "position": {
+    "x": 32,
+    "y": 130,
+    "z": 2000,
+    "height": 390,
+    "width": 900,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CityMetrics"
+                    }
+                  },
+                  "Property": "City"
+                }
+              },
+              "queryRef": "CityMetrics.City",
+              "nativeQueryRef": "City",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "CityMetrics"
+                        }
+                      },
+                      "Property": "NightMarginPerOrder"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(CityMetrics.NightMarginPerOrder)",
+              "nativeQueryRef": "Sum of Night contribution / order"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Night contribution per order by city (INR)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

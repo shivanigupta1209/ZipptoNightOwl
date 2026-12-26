@@ -1,0 +1,40 @@
+/// Four-week city/day demand forecast from the existing forecast output.
+table Forecast
+	lineageTag: f823334c-c596-42bf-94d6-88f95cc8e980
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8df8a4a8-55db-4d92-9729-a547a07a380f
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: ddfa85f5-cd6b-4fb6-9434-90744ef58e41
+			defaultHierarchy: LocalDateTable_3e3ef091-1fcb-4989-975c-a9508f4faf0c.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 7135fc40-8459-4458-a641-db2abe24d7c0
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column forecast_orders
+		dataType: int64
+		lineageTag: b6a49dfe-7fe5-4157-b764-6a54449d9216
+		summarizeBy: sum
+		sourceColumn: forecast_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Forecast = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents("F:\\vs code projects\\accioJobComp\\outputs\\forecast\\night_demand_forecast_4_weeks.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"city", type text}, {"forecast_orders", Int64.Type}}) in Typed
+

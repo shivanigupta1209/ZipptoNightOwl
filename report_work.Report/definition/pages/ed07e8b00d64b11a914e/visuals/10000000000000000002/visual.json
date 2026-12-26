@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "10000000000000000002",
+  "position": {
+    "x": 32,
+    "y": 118,
+    "z": 2000,
+    "height": 210,
+    "width": 1856,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Overall"
+                    }
+                  },
+                  "Property": "Delivered Orders"
+                }
+              },
+              "queryRef": "Overall.Delivered Orders",
+              "nativeQueryRef": "Delivered Orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Overall"
+                    }
+                  },
+                  "Property": "Net GMV"
+                }
+              },
+              "queryRef": "Overall.Net GMV",
+              "nativeQueryRef": "Net GMV"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Overall"
+                    }
+                  },
+                  "Property": "Night Share"
+                }
+              },
+              "queryRef": "Overall.Night Share",
+              "nativeQueryRef": "Night Share"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "bb168f44265e93228492",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Overall"
+              }
+            },
+            "Property": "Delivered Orders"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1e749540468ab0384700",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Overall"
+              }
+            },
+            "Property": "Net GMV"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "830a3d1fa5690a519203",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Overall"
+              }
+            },
+            "Property": "Night Share"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

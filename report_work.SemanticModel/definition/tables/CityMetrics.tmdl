@@ -1,0 +1,29 @@
+/// Net GMV and night contribution per order by city from answers.md.
+table CityMetrics
+	lineageTag: f08f4a59-c480-4d08-bb1e-015dbc4f0c1c
+
+	column City
+		dataType: string
+		lineageTag: 5fb185b9-1bf7-497f-b636-5217261a246c
+		sourceColumn: City
+
+	column NetGMV
+		dataType: double
+		lineageTag: 17df7536-53de-43ac-b73f-ec1ab5d1aaaa
+		summarizeBy: sum
+		sourceColumn: NetGMV
+
+		annotation SummarizationSetBy = Automatic
+
+	column NightMarginPerOrder
+		dataType: double
+		lineageTag: dbc7f001-1feb-463d-8013-afc7569ee598
+		summarizeBy: sum
+		sourceColumn: NightMarginPerOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CityMetrics = m
+		mode: import
+		source = #table(type table [City = text, NetGMV = number, NightMarginPerOrder = number], {{"Bengaluru", 32123771.74, -1.77}, {"Mumbai", 29164027.49, -9.41}, {"Gurugram", 17017372.66, -50.65}, {"Hyderabad", 16815852.52, -52.14}})
+

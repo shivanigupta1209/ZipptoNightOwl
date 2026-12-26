@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "10000000000000000003",
+  "position": {
+    "x": 32,
+    "y": 350,
+    "z": 3000,
+    "height": 330,
+    "width": 900,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PeriodMetrics"
+                    }
+                  },
+                  "Property": "Period"
+                }
+              },
+              "queryRef": "PeriodMetrics.Period",
+              "nativeQueryRef": "Period",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PeriodMetrics"
+                        }
+                      },
+                      "Property": "AOV"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(PeriodMetrics.AOV)",
+              "nativeQueryRef": "Sum of AOV"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average order value by period (INR)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+annotation PBI_QueryOrder = ["Overall","PeriodMetrics","CityMetrics","Forecast"]
+
+ref table Overall
+ref table PeriodMetrics
+ref table CityMetrics
+ref table Forecast
+ref table DateTableTemplate_b9378ba2-5061-40dd-9706-7bb3ba75e26b
+ref table LocalDateTable_3e3ef091-1fcb-4989-975c-a9508f4faf0c
+
+ref cultureInfo en-US
+

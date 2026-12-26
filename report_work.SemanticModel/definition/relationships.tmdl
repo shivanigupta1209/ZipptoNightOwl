@@ -1,0 +1,5 @@
+relationship ddfa85f5-cd6b-4fb6-9434-90744ef58e41
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Forecast.date
+	toColumn: LocalDateTable_3e3ef091-1fcb-4989-975c-a9508f4faf0c.Date
+
