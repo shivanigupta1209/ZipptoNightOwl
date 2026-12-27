@@ -2,6 +2,19 @@
 
 India AI Open, Round 2, Data Analyst (Build).
 
+**Live dashboard:** [Zippto Night Owl report](https://shivanigupta1209-zipptonightowl-bonusask-data-fkdbmi.streamlit.app/)
+
+**Submission report:** [12 answers and CFO memo](submission_report.md)
+
+The dashboard is hosted on Streamlit Community Cloud. Its app entry point is
+`bonus/ask_data.py`.
+
+## Three-line submission description
+
+An interactive report evaluates Zippto’s midnight–4 AM launch, city economics, service levels, and randomized free-delivery experiment.  
+Built from cleaned order data with SQL/Python audits, user-level confidence intervals, a four-week forecast, and a filterable Streamlit dashboard.  
+Next, I would test targeted fees and store coverage longer, using contribution and retention thresholds before expanding.
+
 - `orders.csv`: about 340,000 raw order rows over 16 weeks (from 3 August 2026), with promo codes, delivery fees, promised and delivered minutes, refunds (negative rows, status REFUNDED) and real-world mess: duplicates, city spellings, UTC and IST timestamps mixed (`source_system`), test orders.
 - `customers.csv`, `stores.csv`, `riders.csv`: dimensions.
 - `experiment_assignment.csv`: each customer's group (`free_delivery` or `control`) for the night free-delivery experiment.
