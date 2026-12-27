@@ -1,8 +1,0 @@
-{
-  "servers": {
-    "FabricIQ": {
-      "type": "http",
-      "url": "https://fabriciq.svc.cloud.microsoft/v1/mcp/fabriciq"
-    }
-  }
-}

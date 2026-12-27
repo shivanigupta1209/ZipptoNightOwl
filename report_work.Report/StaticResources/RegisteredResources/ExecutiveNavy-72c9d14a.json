@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.160.json",
+  "name": "ExecutiveNavy-72c9d14a.json",
+  "dataColors": [
+    "#1F5A85",
+    "#12897E",
+    "#E0952B",
+    "#6C5B9E",
+    "#C8553D"
+  ],
+  "good": "#2E8B57",
+  "neutral": "#E0952B",
+  "bad": "#C0392B",
+  "foreground": "#1F2933",
+  "background": "#F4F6F8",
+  "tableAccent": "#1F5A85"
+}

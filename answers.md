@@ -2,8 +2,8 @@
 
 All dates and hours are IST. Since launch begins 28 September 2026.
 GMV and AOV use delivered order GMV before discounts. Refunds are linked to the original order.
-Contribution uses the cost sheet's net revenue formula, with all enabled store-nights charged
-through 22 November, including zero-order nights. Q7 lists all cities in ascending order.
+Contribution reverses refunded goods margin and charges all enabled store-nights
+through 22 November, including zero-order nights. Q7 lists cities from lowest to highest margin.
 Q10 counts repeated order IDs across all raw statuses. Q12 includes assigned users with zero orders.
 
 | Question | Answer | SQLite query |
@@ -13,8 +13,8 @@ Q10 counts repeated order IDs across all raw statuses. Q12 includes assigned use
 | 3. Night share (%) | night_pct=16.89 | `SELECT ROUND(100.0 * SUM(period = 'night') / COUNT(*), 2) AS night_pct FROM orders WHERE placed_ist >= '2026-09-28 00:00:00'` |
 | 4. AOV (INR) | period=day, aov=575.3<br>period=night, aov=475.08 | `SELECT period, ROUND(AVG(gmv), 2) AS aov FROM orders WHERE placed_ist >= '2026-09-28 00:00:00' GROUP BY period ORDER BY period` |
 | 5. On-time (%) | period=day, on_time_pct=66.58<br>period=night, on_time_pct=80.31 | `SELECT period, ROUND(100.0 * SUM(delivered_minutes <= promised_minutes) / COUNT(delivered_minutes), 2) AS on_time_pct FROM orders WHERE placed_ist >= '2026-09-28 00:00:00' GROUP BY period ORDER BY period` |
-| 6. Contribution per order (INR) | period=day, margin_per_order=97.17<br>period=night, margin_per_order=-21.52 | `SELECT period, ROUND((SUM(variable_margin) - CASE WHEN period = 'night' THEN (SELECT SUM(cost) FROM store_nights) ELSE 0 END) / COUNT(*), 2) AS margin_per_order FROM orders WHERE placed_ist >= '2026-09-28 00:00:00' GROUP BY period ORDER BY period` |
-| 7. Night margin per order by city (INR, lowest first) | city=Hyderabad, night_margin_per_order=-52.14<br>city=Gurugram, night_margin_per_order=-50.65<br>city=Mumbai, night_margin_per_order=-9.41<br>city=Bengaluru, night_margin_per_order=-1.77 | `SELECT city, ROUND((SUM(variable_margin) - (SELECT COALESCE(SUM(s.cost), 0) FROM store_nights s WHERE s.city = o.city)) / COUNT(*), 2) AS night_margin_per_order FROM orders o WHERE placed_ist >= '2026-09-28 00:00:00' AND period = 'night' GROUP BY city ORDER BY night_margin_per_order ASC` |
+| 6. Contribution per order (INR) | period=day, margin_per_order=94.88<br>period=night, margin_per_order=-24.36 | `SELECT period, ROUND((SUM(variable_margin) - (SELECT gross_margin_on_goods FROM cost_parameters) * SUM(refund_gmv) - CASE WHEN period = 'night' THEN (SELECT SUM(cost) FROM store_nights) ELSE 0 END) / COUNT(*), 2) AS margin_per_order FROM orders WHERE placed_ist >= '2026-09-28 00:00:00' GROUP BY period ORDER BY period` |
+| 7. Night margin per order by city (INR, lowest first) | city=Hyderabad, night_margin_per_order=-54.67<br>city=Gurugram, night_margin_per_order=-53.49<br>city=Mumbai, night_margin_per_order=-12.34<br>city=Bengaluru, night_margin_per_order=-4.69 | `SELECT city, ROUND((SUM(variable_margin) - (SELECT gross_margin_on_goods FROM cost_parameters) * SUM(refund_gmv) - (SELECT COALESCE(SUM(s.cost), 0) FROM store_nights s WHERE s.city = o.city)) / COUNT(*), 2) AS night_margin_per_order FROM orders o WHERE placed_ist >= '2026-09-28 00:00:00' AND period = 'night' GROUP BY city ORDER BY night_margin_per_order ASC` |
 | 8. Night repeat (%) | repeat_pct=85.72 | `WITH counts AS (SELECT customer_id, COUNT(*) AS n FROM orders WHERE placed_ist >= '2026-09-28 00:00:00' AND period = 'night' GROUP BY customer_id) SELECT ROUND(100.0 * SUM(n >= 2) / COUNT(*), 2) AS repeat_pct FROM counts` |
 | 9. Refund rate (%) | period=day, refund_pct=1.81<br>period=night, refund_pct=2.72 | `SELECT period, ROUND(100.0 * SUM(refund_gmv) / SUM(gmv), 2) AS refund_pct FROM orders WHERE placed_ist >= '2026-09-28 00:00:00' GROUP BY period ORDER BY period` |
 | 10. Duplicate rows removed | duplicate_rows=3702 | `SELECT duplicate_rows FROM raw_stats` |

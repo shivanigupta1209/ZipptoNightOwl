@@ -1,6 +1,5 @@
 
-# APM dependencies
-apm_modules/
+# Local environments, editor state, and caches
 .venv/
 __pycache__/
 *.py[cod]
@@ -8,3 +7,8 @@ __pycache__/
 .agents/
 .codex/
 _brief/
+.apm-local/
+apm_modules/
+.vscode/
+**/.pbi/
+*.pbix

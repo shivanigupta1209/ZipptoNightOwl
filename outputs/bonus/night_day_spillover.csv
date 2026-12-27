@@ -1,0 +1,3 @@
+night_user,assigned_users,pre_day_orders_per_user_per_28d,post_day_orders_per_user_per_28d,mean_change_per_user_per_28d
+No night order,33032,1.6995640590942116,1.7186516105594576,0.019087551465245822
+Placed a night order,8968,1.7269736842105263,1.7195584299732383,-0.007415254237288136

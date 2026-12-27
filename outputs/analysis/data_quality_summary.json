@@ -1,0 +1,30 @@
+{
+  "raw_rows": 340249,
+  "unique_order_ids_after_deduplication": 336547,
+  "duplicate_rows_removed": 3702,
+  "utc_Z_stamped_raw_rows": 102224,
+  "naive_timestamps_treated_as_ist": 238025,
+  "raw_city_rows_standardized": 102359,
+  "deduplicated_city_rows_standardized": 101201,
+  "raw_city_alias_counts": {
+    "BLR": 11501,
+    "Bangalore": 11578,
+    "Bombay": 15687,
+    "Gurgaon": 9228,
+    "Hyd": 9035,
+    "bengaluru ": 11624,
+    "gurugram": 9088,
+    "hyderabad ": 9041,
+    "mumbai": 15577
+  },
+  "raw_refund_rows": 10128,
+  "deduplicated_refund_rows_found": 10005,
+  "non_test_refund_rows_linked_to_delivered_orders": 10005,
+  "refund_rows_not_linked_to_delivered_parent": 0,
+  "refunded_gmv_inr": 3374553.45,
+  "raw_test_rows": 917,
+  "deduplicated_test_rows_before_other_filters": 900,
+  "test_rows_removed_from_remaining_order_rows": 900,
+  "non_delivered_non_test_rows_removed": 8661,
+  "final_clean_delivered_orders": 316981
+}

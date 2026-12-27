@@ -1,0 +1,8 @@
+step,rows_before,rows_affected,rows_after,fix
+Raw order rows,340249,0,340249,Starting row count before cleaning
+Duplicate order IDs,340249,3702,336547,"Keep one row per order_id, preferring app copies over legacy copies"
+Mixed UTC and IST timestamps,336547,100367,336547,Convert legacy UTC timestamps to Asia/Kolkata; preserve 236180 naive app timestamps as IST; raw source contained 102224 Z-stamped UTC rows
+City spelling standardization,336547,101201,336547,"Map known aliases to Bengaluru, Mumbai, Gurugram, or Hyderabad"
+Refund rows,336547,10005,326542,Move negative refund rows out of the order fact and attach 10005 non-test refund rows to delivered parent orders; total refunded GMV INR 3374553.45
+Test orders,326542,900,325642,Remove rows marked is_test after refund rows are separated
+Non-delivered statuses,325642,8661,316981,Keep delivered orders only

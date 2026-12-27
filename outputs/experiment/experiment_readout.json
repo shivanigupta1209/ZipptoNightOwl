@@ -1,0 +1,150 @@
+{
+  "design": "Intent-to-treat; assigned customer is analysis unit; users with zero orders retained",
+  "launch_window": [
+    "2026-09-28",
+    "2026-11-22"
+  ],
+  "assignment_counts": {
+    "control": 20902,
+    "free_delivery": 21098
+  },
+  "effects": [
+    {
+      "metric": "conversion_pct",
+      "control": 21.17500717634676,
+      "free_delivery": 21.528106929566786,
+      "difference_free_minus_control": 0.3530997532200253,
+      "ci95_low": -0.46315119751496836,
+      "ci95_high": 1.101930267433757,
+      "welch_p_value": 0.3772780318304561,
+      "ci_excludes_zero": false
+    },
+    {
+      "metric": "orders_per_user",
+      "control": 0.6501291742416994,
+      "free_delivery": 0.74670584889563,
+      "difference_free_minus_control": 0.0965766746539306,
+      "ci95_low": 0.06598177741267629,
+      "ci95_high": 0.12626093936521912,
+      "welch_p_value": 1.6609750493178342e-10,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "gmv_per_user",
+      "control": 308.5140680317673,
+      "free_delivery": 355.0854682908333,
+      "difference_free_minus_control": 46.571400259066024,
+      "ci95_low": 32.524445354619495,
+      "ci95_high": 61.34134886930397,
+      "welch_p_value": 3.4732845146968095e-10,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "variable_margin_per_user",
+      "control": 38.44217255764999,
+      "free_delivery": 25.708060384870606,
+      "difference_free_minus_control": -12.734112172779383,
+      "ci95_low": -14.360320006025848,
+      "ci95_high": -11.120035475230196,
+      "welch_p_value": 7.309177029119744e-54,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "day_orders_per_user",
+      "control": 3.421299397186872,
+      "free_delivery": 3.4539292823964356,
+      "difference_free_minus_control": 0.03262988520956345,
+      "ci95_low": -0.0280395971480523,
+      "ci95_high": 0.09415638940581393,
+      "welch_p_value": 0.2751700305902763,
+      "ci_excludes_zero": false
+    },
+    {
+      "metric": "aov_per_order",
+      "control": 474.54272205460296,
+      "free_delivery": 475.53594071346964,
+      "difference_free_minus_control": 0.9932186588666809,
+      "ci95_low": -4.160367970757991,
+      "ci95_high": 6.261008094464305,
+      "welch_p_value": null,
+      "ci_excludes_zero": false
+    }
+  ],
+  "randomization_checks": {
+    "group_sizes": {
+      "control": 20902,
+      "free_delivery": 21098
+    },
+    "free_delivery_share": 0.5023333333333333,
+    "city_balance_chi_square_p_value": 0.4924894781041237,
+    "city_counts": {
+      "control": {
+        "Bengaluru": 7119,
+        "Gurugram": 3798,
+        "Hyderabad": 3731,
+        "Mumbai": 6254
+      },
+      "free_delivery": {
+        "Bengaluru": 7255,
+        "Gurugram": 3729,
+        "Hyderabad": 3727,
+        "Mumbai": 6387
+      }
+    },
+    "pre_period_behavior": [
+      {
+        "metric": "pre_orders",
+        "control_mean": 3.4141230504257964,
+        "free_delivery_mean": 3.40757417764717,
+        "standardized_mean_difference": -0.002149467801319628,
+        "welch_p_value": 0.8256813902954211
+      },
+      {
+        "metric": "pre_day_orders",
+        "control_mean": 3.4141230504257964,
+        "free_delivery_mean": 3.40757417764717,
+        "standardized_mean_difference": -0.002149467801319628,
+        "welch_p_value": 0.8256813902954211
+      }
+    ],
+    "interpretation": "Balance checks are diagnostics and do not prove random assignment. Confirm the assignment mechanism with the experiment brief."
+  },
+  "novelty_trend": {
+    "outcome": "night orders per assigned user",
+    "weekly_treatment_effect_slope_orders_per_user_per_week": -0.0033746596603886126,
+    "ci95_low": -0.004245994972114237,
+    "ci95_high": -0.0025015547239566945,
+    "ci_excludes_zero": true,
+    "method": "user-cluster bootstrap; resamples each assigned user with their full eight-week outcome history"
+  },
+  "calendar_days_by_city": [
+    {
+      "city": "Bengaluru",
+      "weekend_city_days": 16,
+      "public_holiday_city_days": 5
+    },
+    {
+      "city": "Gurugram",
+      "weekend_city_days": 16,
+      "public_holiday_city_days": 4
+    },
+    {
+      "city": "Hyderabad",
+      "weekend_city_days": 16,
+      "public_holiday_city_days": 7
+    },
+    {
+      "city": "Mumbai",
+      "weekend_city_days": 16,
+      "public_holiday_city_days": 5
+    }
+  ],
+  "fixed_cost_note": "Night store costs are common shared operating costs, so they are not assigned to experiment arms. Treatment margin is variable contribution per assigned user. Show total night store costs separately for business economics.",
+  "refund_assumption": "Refunded GMV reverses the goods-margin component at the rate in cost_sheet.json; rider, packaging, and recorded delivery-fee amounts remain charged to the order.",
+  "daytime_spillover_note": "day_orders_per_user is an intent-to-treat comparison of randomized groups and measures any offer effect on daytime order frequency.",
+  "caveats": [
+    "A nonsignificant result is not proof of no effect.",
+    "Weekly rates are descriptive novelty diagnostics, not eight separate confirmatory tests.",
+    "AOV is conditional on placing an order and can be affected by treatment-induced changes in who orders."
+  ]
+}

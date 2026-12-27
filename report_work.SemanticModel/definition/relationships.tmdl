@@ -3,3 +3,21 @@ relationship ddfa85f5-cd6b-4fb6-9434-90744ef58e41
 	fromColumn: Forecast.date
 	toColumn: LocalDateTable_3e3ef091-1fcb-4989-975c-a9508f4faf0c.Date
 
+relationship 'OrderActivity City'
+	fromColumn: OrderActivity.city
+	toColumn: DimCity.city
+
+relationship 'Forecast City'
+	fromColumn: Forecast.city
+	toColumn: DimCity.city
+
+relationship 740d12d4-32eb-45fb-bcd0-7a25bb1ba1e8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OrderActivity.week_start
+	toColumn: LocalDateTable_5cca9703-12df-48ff-9589-32adaf475f27.Date
+
+relationship 1547249e-659e-4688-a400-ea8954ca648e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OrderActivity.date
+	toColumn: LocalDateTable_95c7d733-eb12-4328-9e40-c4f05378769e.Date
+

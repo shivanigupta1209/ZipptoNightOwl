@@ -1,0 +1,39 @@
+{
+  "group_sizes": {
+    "control": 20902,
+    "free_delivery": 21098
+  },
+  "free_delivery_share": 0.5023333333333333,
+  "city_balance_chi_square_p_value": 0.4924894781041237,
+  "city_counts": {
+    "control": {
+      "Bengaluru": 7119,
+      "Gurugram": 3798,
+      "Hyderabad": 3731,
+      "Mumbai": 6254
+    },
+    "free_delivery": {
+      "Bengaluru": 7255,
+      "Gurugram": 3729,
+      "Hyderabad": 3727,
+      "Mumbai": 6387
+    }
+  },
+  "pre_period_behavior": [
+    {
+      "metric": "pre_orders",
+      "control_mean": 3.4141230504257964,
+      "free_delivery_mean": 3.40757417764717,
+      "standardized_mean_difference": -0.002149467801319628,
+      "welch_p_value": 0.8256813902954211
+    },
+    {
+      "metric": "pre_day_orders",
+      "control_mean": 3.4141230504257964,
+      "free_delivery_mean": 3.40757417764717,
+      "standardized_mean_difference": -0.002149467801319628,
+      "welch_p_value": 0.8256813902954211
+    }
+  ],
+  "interpretation": "Balance checks are diagnostics and do not prove random assignment. Confirm the assignment mechanism with the experiment brief."
+}

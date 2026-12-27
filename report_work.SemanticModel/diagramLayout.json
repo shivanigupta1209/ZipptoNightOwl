@@ -11,7 +11,7 @@
         {
           "location": {
             "x": 0,
-            "y": 36
+            "y": 74
           },
           "nodeIndex": "CityMetrics",
           "nodeLineageTag": "f08f4a59-c480-4d08-bb1e-015dbc4f0c1c",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 284,
-            "y": 36
+            "y": 74
           },
           "nodeIndex": "Forecast",
           "nodeLineageTag": "f823334c-c596-42bf-94d6-88f95cc8e980",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 568,
-            "y": 0
+            "y": 38
           },
           "nodeIndex": "Overall",
           "nodeLineageTag": "64a95d68-5549-4e96-99e7-647ae917fdd7",
@@ -50,12 +50,38 @@
         {
           "location": {
             "x": 852,
-            "y": 12
+            "y": 50
           },
           "nodeIndex": "PeriodMetrics",
           "nodeLineageTag": "a5f16574-7978-4eba-84f5-65f6311cc1af",
           "size": {
             "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1470,
+            "y": 48
+          },
+          "nodeIndex": "DimCity",
+          "nodeLineageTag": "57b496d2-e2ce-4d17-82ab-a6ea0fb262c4",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1186,
+            "y": -50
+          },
+          "nodeIndex": "OrderActivity",
+          "nodeLineageTag": "c3c38825-c00f-425c-8577-b22aa1f206ee",
+          "size": {
+            "height": 300,
             "width": 234
           },
           "zIndex": 0

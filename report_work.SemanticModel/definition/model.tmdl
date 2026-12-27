@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
 
-annotation PBI_QueryOrder = ["Overall","PeriodMetrics","CityMetrics","Forecast"]
+annotation PBI_QueryOrder = ["Overall","PeriodMetrics","CityMetrics","Forecast","OrderActivity","DimCity"]
 
 ref table Overall
 ref table PeriodMetrics
@@ -19,6 +19,10 @@ ref table CityMetrics
 ref table Forecast
 ref table DateTableTemplate_b9378ba2-5061-40dd-9706-7bb3ba75e26b
 ref table LocalDateTable_3e3ef091-1fcb-4989-975c-a9508f4faf0c
+ref table OrderActivity
+ref table DimCity
+ref table LocalDateTable_5cca9703-12df-48ff-9589-32adaf475f27
+ref table LocalDateTable_95c7d733-eb12-4328-9e40-c4f05378769e
 
 ref cultureInfo en-US
 

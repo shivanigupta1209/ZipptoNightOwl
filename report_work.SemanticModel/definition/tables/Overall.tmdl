@@ -2,20 +2,30 @@
 table Overall
 	lineageTag: 64a95d68-5549-4e96-99e7-647ae917fdd7
 
-	/// Delivered orders since the 28 Sep 2026 launch.
-	measure 'Delivered Orders' = SUM ( Overall[DeliveredOrders] )
+	/// Post-launch delivered orders; responds to the report's city, week, hour, and experiment filters.
+	measure 'Delivered Orders' = SUM ( OrderActivity[orders] )
 		formatString: #,0
 		lineageTag: 2bc3d71f-5fa0-49fe-9162-80972645c4bb
 
-	/// Net delivered GMV after linked refunds.
-	measure 'Net GMV' = SUM ( Overall[NetGMV] )
-		formatString: ₹#,0
+	/// Net delivered GMV after linked refunds; responds to report filters.
+	measure 'Net GMV' = SUM ( OrderActivity[net_gmv] )
+		formatString: ₹#,0.0
 		lineageTag: 09b51b95-fc9f-4b0e-ac86-c2a1c00380b3
 
-	/// Share of delivered orders placed in the night period.
-	measure 'Night Share' = DIVIDE ( MAX ( Overall[NightSharePct] ), 100 )
-		formatString: 0.00%
+	/// Share of selected delivered orders placed from 00:00 through 03:59 IST.
+	measure 'Night Share' = DIVIDE ( CALCULATE ( SUM ( OrderActivity[orders] ), KEEPFILTERS ( OrderActivity[hour] < 4 ) ), SUM ( OrderActivity[orders] ) )
+		formatString: 0.0%
 		lineageTag: 7e8eda86-b9c2-4f21-bae4-2be88999f81f
+
+	/// Delivered GMV per delivered order in the current filter context.
+	measure 'Average Order Value' = DIVIDE ( SUM ( OrderActivity[gmv] ), SUM ( OrderActivity[orders] ) )
+		formatString: ₹#,0.0
+		lineageTag: 3e8b9fb6-7734-442c-ac85-4043db2b4ced
+
+	/// Variable contribution after refunds less allocated night-store cost, per delivered order.
+	measure 'Contribution per Order' = DIVIDE ( SUM ( OrderActivity[contribution_after_store_cost] ), SUM ( OrderActivity[orders] ) )
+		formatString: ₹#,0.00
+		lineageTag: 24302bef-e451-4b61-a3a7-7983daa4efac
 
 	column DeliveredOrders
 		dataType: int64

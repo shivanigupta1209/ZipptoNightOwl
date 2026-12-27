@@ -1,21 +1,21 @@
 # AI use and verification note
 
-AI assistance was used to draft the forecasting module and its documentation.
-The model reuses the repository's cleaning pipeline, and its predictions are
-compared against a seasonal-naive baseline on a time-ordered holdout.
+AI assistance drafted the forecast and experiment analysis code. The user
+suggested adding weekend and holiday effects. That suggestion was incorporated
+as explicit calendar fields and checked against city/state public-holiday
+calendars.
 
-## A concrete AI-generated mistake found during checking
+## Example of an AI-generated mistake and its check
 
-The first forecast report calculated `training_days` by counting the unique
-values of a Boolean date comparison. That always reports at most two values
-(`True` and `False`) and incorrectly printed 2, even though the model had six
-weeks of training history. I noticed the mismatch in the run output and fixed
-the calculation to count distinct dates in the training subset. The forecast
-was rerun after the correction and the reported training window is now 42 days.
+The first weekly experiment table showed zero assigned users in every week.
+The assistant found that a one-index reindex had dropped group labels, replaced
+it with a customer-by-week cross join, and reran the analysis. The corrected
+table shows all 20,902 control and 21,098 free-delivery users in each week's
+denominator, including users with zero orders. The first forecast report also
+miscounted training days as two Boolean values. That count was corrected and
+verified as 42 distinct days.
 
-## Limits
-
-The LSTM's validation WAPE was 7.42% versus 7.61% for the seasonal-naive
-baseline in a single 14-day holdout. The small difference is not enough to
-claim that the LSTM is reliably better. There are only eight post-launch weeks,
-so the forecast is exploratory and should be checked against more future data.
+The user should review the methodology and be ready to explain these checks in
+the walkthrough. The calendar-aware LSTM scored worse than the seasonal-naive
+baseline on the single two-week holdout, so the forecast output selects the
+baseline and treats the LSTM as an exploratory comparison.

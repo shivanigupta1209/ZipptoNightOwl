@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "10000000000000000005",
   "position": {
-    "x": 32,
-    "y": 704,
-    "z": 5000,
-    "height": 340,
-    "width": 1856,
-    "tabOrder": 5000
+    "x": 608,
+    "y": 494,
+    "z": 12000,
+    "height": 210,
+    "width": 640,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "tableEx",
@@ -20,70 +20,84 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PeriodMetrics"
+                      "Entity": "DimCity"
                     }
                   },
-                  "Property": "Period"
+                  "Property": "city"
                 }
               },
-              "queryRef": "PeriodMetrics.Period",
-              "nativeQueryRef": "Period"
+              "queryRef": "DimCity.city",
+              "nativeQueryRef": "City"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PeriodMetrics"
+                      "Entity": "OrderActivity"
                     }
                   },
-                  "Property": "AOV"
+                  "Property": "week_start"
                 }
               },
-              "queryRef": "PeriodMetrics.AOV",
-              "nativeQueryRef": "AOV"
+              "queryRef": "OrderActivity.week_start",
+              "nativeQueryRef": "Week starting"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PeriodMetrics"
+                      "Entity": "OrderActivity"
                     }
                   },
-                  "Property": "OnTimePct"
+                  "Property": "hour_band"
                 }
               },
-              "queryRef": "PeriodMetrics.OnTimePct",
-              "nativeQueryRef": "On-time %"
+              "queryRef": "OrderActivity.hour_band",
+              "nativeQueryRef": "Hour band"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PeriodMetrics"
+                      "Entity": "OrderActivity"
                     }
                   },
-                  "Property": "RefundPct"
+                  "Property": "experiment_group"
                 }
               },
-              "queryRef": "PeriodMetrics.RefundPct",
-              "nativeQueryRef": "Refund %"
+              "queryRef": "OrderActivity.experiment_group",
+              "nativeQueryRef": "Experiment group"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PeriodMetrics"
+                      "Entity": "Overall"
                     }
                   },
-                  "Property": "ContributionPerOrder"
+                  "Property": "Delivered Orders"
                 }
               },
-              "queryRef": "PeriodMetrics.ContributionPerOrder",
-              "nativeQueryRef": "Contribution / order"
+              "queryRef": "Overall.Delivered Orders",
+              "nativeQueryRef": "Orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Overall"
+                    }
+                  },
+                  "Property": "Net GMV"
+                }
+              },
+              "queryRef": "Overall.Net GMV",
+              "nativeQueryRef": "Net GMV"
             }
           ]
         }
@@ -93,10 +107,39 @@
       "columnHeaders": [
         {
           "properties": {
-            "columnAdjustment": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'growToFit'"
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#14324A'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDF2F6'"
+                    }
+                  }
                 }
               }
             },
@@ -104,6 +147,55 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2933'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }
@@ -125,7 +217,118 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Day and night operating detail'"
+                  "Value": "'Order detail by city, week and hour band'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#14324A'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1E7ED'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {}
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

@@ -9,3 +9,26 @@ India AI Open, Round 2, Data Analyst (Build).
 - `questions.md`: the 12 business questions and the definitions to use.
 
 v1.1 adds `questions.md` and this README. The data files are unchanged from v1.
+
+## M1 data-quality audit and M2 unit economics
+
+Run python analyze.py from the repository root to print the 12 answers and
+create the data-quality and city/hour margin tables under outputs/analysis/.
+The methodology and output definitions are documented in
+analysis_reports/README.md.
+
+The one-page CFO recommendation is in [analysis_reports/CFO_MEMO.md](analysis_reports/CFO_MEMO.md).
+
+## Experiment and bonus analysis
+
+Run `python experiments/readout.py` for the assigned-user experiment analysis,
+including the daytime order spillover effect. Run
+`python bonus/night_day_spillover.py` for the descriptive pre/post daytime
+ordering comparison between night users and other assigned customers. The
+four-week forecast and its holdout comparison are under `forecasting/` and
+`outputs/forecast/`.
+
+Before refreshing the portable Power BI model, close Power BI Desktop and run
+`python analysis_reports/build_model_fact.py`. It rebuilds the customer-level
+fact, embeds it in the PBIP model, and supplies filter-aware on-time and night
+repeat measures alongside orders, GMV, AOV, and contribution.

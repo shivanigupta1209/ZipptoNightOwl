@@ -1,4 +1,4 @@
-/// Four-week city/day demand forecast from the existing forecast output.
+/// Four-week forecast output, including the LSTM candidate, seasonal baseline, weekend and holiday flags, and selected forecast. Data is embedded in the model for portability.
 table Forecast
 	lineageTag: f823334c-c596-42bf-94d6-88f95cc8e980
 
@@ -34,7 +34,52 @@ table Forecast
 
 		annotation SummarizationSetBy = Automatic
 
+	column lstm_orders
+		dataType: decimal
+		isNullable: false
+		formatString: 0.0
+		lineageTag: a69cccb0-071e-4f5d-b340-5850c5328cbe
+		summarizeBy: sum
+		sourceColumn: lstm_orders
+
+	column is_weekend
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 044719b6-f160-43c5-b568-e7b0eb57c47b
+		summarizeBy: sum
+		sourceColumn: is_weekend
+
+	column is_public_holiday
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 94c59ea0-dfae-445d-9e1b-93c4d987d880
+		summarizeBy: sum
+		sourceColumn: is_public_holiday
+
+	column holiday_name
+		dataType: string
+		lineageTag: 37fea77c-3be4-4c40-958e-48dc0bda947f
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+	column baseline_orders
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 8daf8114-cf79-41d7-b258-43745c0b0089
+		summarizeBy: sum
+		sourceColumn: baseline_orders
+
+	column forecast_method
+		dataType: string
+		isNullable: false
+		lineageTag: 63ac6c24-e878-429f-b123-ed99e7c7a867
+		summarizeBy: none
+		sourceColumn: forecast_method
+
 	partition Forecast = m
 		mode: import
-		source = let Source = Csv.Document(File.Contents("F:\\vs code projects\\accioJobComp\\outputs\\forecast\\night_demand_forecast_4_weeks.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"city", type text}, {"forecast_orders", Int64.Type}}) in Typed
+		source = let Source = Csv.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"city", type text}, {"lstm_orders", type number}, {"is_weekend", Int64.Type}, {"is_public_holiday", Int64.Type}, {"holiday_name", type text}, {"baseline_orders", Int64.Type}, {"forecast_orders", Int64.Type}, {"forecast_method", type text}}) in Typed
 

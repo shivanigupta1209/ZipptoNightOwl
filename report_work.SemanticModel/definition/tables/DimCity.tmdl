@@ -1,0 +1,14 @@
+/// Canonical cities used to filter the order activity and forecast.
+table DimCity
+	lineageTag: 57b496d2-e2ce-4d17-82ab-a6ea0fb262c4
+
+	column city
+		dataType: string
+		isNullable: false
+		lineageTag: a8c7d339-1277-4a59-9c33-8b391527c995
+		sourceColumn: city
+
+	partition DimCity = m
+		mode: import
+		source = #table(type table [city = text], {{"Bengaluru"}, {"Gurugram"}, {"Hyderabad"}, {"Mumbai"}})
+

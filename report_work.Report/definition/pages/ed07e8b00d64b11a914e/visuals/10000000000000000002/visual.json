@@ -3,11 +3,11 @@
   "name": "10000000000000000002",
   "position": {
     "x": 32,
-    "y": 118,
-    "z": 2000,
-    "height": 210,
-    "width": 1856,
-    "tabOrder": 2000
+    "y": 168,
+    "z": 7000,
+    "height": 88,
+    "width": 912,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -45,27 +45,214 @@
             },
             {
               "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Overall"
+                "Arithmetic": {
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Overall"
+                        }
+                      },
+                      "Property": "Night Share"
                     }
                   },
-                  "Property": "Night Share"
+                  "Right": {
+                    "ScopedEval": {
+                      "Expression": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Overall"
+                            }
+                          },
+                          "Property": "Night Share"
+                        }
+                      },
+                      "Scope": []
+                    }
+                  },
+                  "Operator": 3
                 }
               },
               "queryRef": "Overall.Night Share",
-              "nativeQueryRef": "Night Share"
+              "nativeQueryRef": "%GT Night Share"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#14324A'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1000'"
+                }
+              }
+            },
+            "textWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2933'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'belowValue'"
+                }
+              }
+            },
+            "textWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1E7ED'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {}
+        }
+      ]
     }
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "bb168f44265e93228492",
+        "name": "e8f881c996c9e40bda0d",
         "field": {
           "Measure": {
             "Expression": {
@@ -79,7 +266,7 @@
         "type": "Advanced"
       },
       {
-        "name": "1e749540468ab0384700",
+        "name": "cefb2cb547819a70b501",
         "field": {
           "Measure": {
             "Expression": {
@@ -93,7 +280,7 @@
         "type": "Advanced"
       },
       {
-        "name": "830a3d1fa5690a519203",
+        "name": "a8f7d5f108590757833b",
         "field": {
           "Measure": {
             "Expression": {
@@ -102,6 +289,41 @@
               }
             },
             "Property": "Night Share"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "16cc02ee0d073008871a",
+        "field": {
+          "Arithmetic": {
+            "Left": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Overall"
+                  }
+                },
+                "Property": "Night Share"
+              }
+            },
+            "Right": {
+              "ScopedEval": {
+                "Expression": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Overall"
+                      }
+                    },
+                    "Property": "Night Share"
+                  }
+                },
+                "Scope": []
+              }
+            },
+            "Operator": 3
           }
         },
         "type": "Advanced"

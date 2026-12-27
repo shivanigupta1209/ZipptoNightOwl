@@ -1,5 +1,10 @@
 {
-  "model": "small univariate-per-city LSTM with weekday and city indicators",
+  "model": "small per-city LSTM with weekday, weekend, public-holiday, and city indicators",
+  "calendar_flags": [
+    "is_weekend",
+    "is_public_holiday"
+  ],
+  "selected_forecast_method": "seasonal_naive",
   "training_days": 42,
   "validation_days": 14,
   "forecast_days": 28,
@@ -7,9 +12,9 @@
   "epochs": 60,
   "metrics_orders_per_city_day": {
     "lstm": {
-      "mae": 9.410714285714286,
-      "rmse": 12.902795931779393,
-      "wape_pct": 7.417311752287122
+      "mae": 11.767857142857142,
+      "rmse": 15.052882970191648,
+      "wape_pct": 9.275158339197748
     },
     "seasonal_naive": {
       "mae": 9.660714285714286,

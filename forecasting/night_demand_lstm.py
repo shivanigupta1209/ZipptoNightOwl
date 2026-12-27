@@ -51,14 +51,20 @@ def make_panel(data_dir: Path) -> pd.DataFrame:
     index = pd.MultiIndex.from_product([days, CITY_NAMES], names=["date", "city"])
     panel = rows.assign(date=pd.to_datetime(rows["date"])).set_index(["date", "city"])
     panel = panel.reindex(index, fill_value=0).reset_index()
+    calendar = pd.read_csv(data_dir / "experiments" / "calendar_matrix.csv", parse_dates=["date"])
+    panel = panel.merge(calendar[["date", "city", "is_weekend", "is_public_holiday"]],
+                        on=["date", "city"], how="left", validate="one_to_one")
+    panel[["is_weekend", "is_public_holiday"]] = panel[["is_weekend", "is_public_holiday"]].fillna(0)
     panel["orders"] = panel["orders"].astype(float)
     return panel.sort_values(["city", "date"]).reset_index(drop=True)
 
 
-def features_for_day(day: pd.Timestamp, city: str, count: float, scale: float) -> np.ndarray:
+def features_for_day(day: pd.Timestamp, city: str, count: float, scale: float,
+                     is_weekend: int, is_public_holiday: int) -> np.ndarray:
     weekday = np.eye(7, dtype=np.float32)[day.weekday()]
     city_code = np.eye(len(CITY_NAMES), dtype=np.float32)[CITY_NAMES.index(city)]
-    return np.concatenate(([count / scale], city_code, weekday)).astype(np.float32)
+    calendar_flags = np.asarray([is_weekend, is_public_holiday], dtype=np.float32)
+    return np.concatenate(([count / scale], city_code, weekday, calendar_flags)).astype(np.float32)
 
 
 def training_examples(panel: pd.DataFrame, cutoff: pd.Timestamp, scale: float):
@@ -71,7 +77,9 @@ def training_examples(panel: pd.DataFrame, cutoff: pd.Timestamp, scale: float):
             target_date = dates[end]
             if target_date >= cutoff:
                 continue
-            seq = [features_for_day(dates[i], city, values[i], scale)
+            seq = [features_for_day(dates[i], city, values[i], scale,
+                                    int(frame.iloc[i]["is_weekend"]),
+                                    int(frame.iloc[i]["is_public_holiday"]))
                    for i in range(end - LOOKBACK, end)]
             xs.append(seq)
             ys.append(values[end] / scale)
@@ -81,7 +89,7 @@ def training_examples(panel: pd.DataFrame, cutoff: pd.Timestamp, scale: float):
 
 
 class NightLSTM(nn.Module):
-    def __init__(self, input_size: int = 12, hidden_size: int = 16):
+    def __init__(self, input_size: int = 14, hidden_size: int = 16):
         super().__init__()
         self.lstm = nn.LSTM(input_size=input_size, hidden_size=hidden_size, batch_first=True)
         self.head = nn.Sequential(nn.Linear(hidden_size, 8), nn.ReLU(), nn.Linear(8, 1))
@@ -113,8 +121,9 @@ def fit_model(panel: pd.DataFrame, cutoff: pd.Timestamp, scale: float,
 
 
 def recursive_forecast(model: NightLSTM, history: pd.DataFrame, future_days: pd.DatetimeIndex,
-                       scale: float) -> pd.DataFrame:
+                       scale: float, calendar: pd.DataFrame) -> pd.DataFrame:
     result = []
+    calendar_lookup = calendar.set_index(["date", "city"])
     for city in CITY_NAMES:
         city_hist = history.loc[history["city"].eq(city)].sort_values("date")
         dates = city_hist["date"].tolist()
@@ -122,12 +131,18 @@ def recursive_forecast(model: NightLSTM, history: pd.DataFrame, future_days: pd.
         if len(values) < LOOKBACK:
             raise ValueError(f"Need at least {LOOKBACK} observations for {city}")
         for day in future_days:
-            seq = np.stack([features_for_day(dates[-LOOKBACK + i], city,
-                                               values[-LOOKBACK + i], scale)
-                            for i in range(LOOKBACK)])
+            seq = np.stack([features_for_day(
+                dates[-LOOKBACK + i], city, values[-LOOKBACK + i], scale,
+                int(city_hist.iloc[-LOOKBACK + i]["is_weekend"]),
+                int(city_hist.iloc[-LOOKBACK + i]["is_public_holiday"]))
+                for i in range(LOOKBACK)])
+            day_flags = calendar_lookup.loc[(day, city)]
             with torch.no_grad():
                 pred = max(0.0, float(model(torch.tensor(seq[None, :, :])).item() * scale))
-            result.append({"date": day, "city": city, "lstm_orders": pred})
+            result.append({"date": day, "city": city, "lstm_orders": pred,
+                           "is_weekend": int(day_flags["is_weekend"]),
+                           "is_public_holiday": int(day_flags["is_public_holiday"]),
+                           "holiday_name": day_flags["holiday_name"]})
             dates.append(day)
             values.append(pred)
     return pd.DataFrame(result)
@@ -158,6 +173,7 @@ def metrics(actual: np.ndarray, predicted: np.ndarray) -> dict[str, float]:
 
 def run(data_dir: Path, output_dir: Path, epochs: int, seed: int) -> dict:
     panel = make_panel(data_dir)
+    calendar = pd.read_csv(data_dir / "experiments" / "calendar_matrix.csv", parse_dates=["date"])
     unique_days = pd.DatetimeIndex(sorted(panel["date"].unique()))
     # Hold out the last two weeks for a simple out-of-time comparison.
     validation_days = unique_days[-14:]
@@ -166,7 +182,7 @@ def run(data_dir: Path, output_dir: Path, epochs: int, seed: int) -> dict:
 
     model = fit_model(panel, validation_start, scale, epochs, seed)
     validation_history = panel.loc[panel["date"] < validation_start]
-    lstm_validation = recursive_forecast(model, validation_history, validation_days, scale)
+    lstm_validation = recursive_forecast(model, validation_history, validation_days, scale, calendar)
     baseline_validation = seasonal_naive(validation_history, validation_days, "baseline_orders")
     actual = panel.loc[panel["date"].isin(validation_days), ["date", "city", "orders"]]
     validation = actual.merge(lstm_validation, on=["date", "city"]).merge(
@@ -182,15 +198,22 @@ def run(data_dir: Path, output_dir: Path, epochs: int, seed: int) -> dict:
     future_days = pd.date_range(unique_days[-1] + pd.Timedelta(days=1), periods=28, freq="D")
     final_scale = max(1.0, float(panel["orders"].quantile(.95)))
     final_model = fit_model(panel, future_days[0], final_scale, epochs, seed)
-    forecast = recursive_forecast(final_model, panel, future_days, final_scale)
-    forecast["forecast_orders"] = forecast.pop("lstm_orders").round().clip(lower=0).astype(int)
+    lstm_forecast = recursive_forecast(final_model, panel, future_days, final_scale, calendar)
+    baseline_forecast = seasonal_naive(panel, future_days, "baseline_orders")
+    forecast = lstm_forecast.merge(baseline_forecast, on=["date", "city"], validate="one_to_one")
+    selected_method = min(scores, key=lambda name: scores[name]["wape_pct"])
+    selected_column = "lstm_orders" if selected_method == "lstm" else "baseline_orders"
+    forecast["forecast_orders"] = forecast[selected_column].round().clip(lower=0).astype(int)
+    forecast["forecast_method"] = selected_method
 
     output_dir.mkdir(parents=True, exist_ok=True)
     panel.to_csv(output_dir / "night_demand_history.csv", index=False)
     validation.to_csv(output_dir / "validation_comparison.csv", index=False)
     forecast.to_csv(output_dir / "night_demand_forecast_4_weeks.csv", index=False)
     report = {
-        "model": "small univariate-per-city LSTM with weekday and city indicators",
+        "model": "small per-city LSTM with weekday, weekend, public-holiday, and city indicators",
+        "calendar_flags": ["is_weekend", "is_public_holiday"],
+        "selected_forecast_method": selected_method,
         "training_days": int(panel.loc[panel["date"] < validation_start, "date"].nunique()),
         "validation_days": len(validation_days),
         "forecast_days": len(future_days),

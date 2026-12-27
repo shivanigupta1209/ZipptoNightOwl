@@ -1,0 +1,20 @@
+{
+  "pre_window": [
+    "2026-08-03",
+    "2026-09-27"
+  ],
+  "post_window": [
+    "2026-09-28",
+    "2026-11-22"
+  ],
+  "unit": "delivered daytime orders per assigned user per 28 days",
+  "night_user_definition": "At least one cleaned delivered order from 00:00 through 03:59 IST during the post-launch window",
+  "difference_in_daytime_order_change_night_users_minus_others": -0.02650280570253396,
+  "bootstrap_95_ci": [
+    -0.057199409828093066,
+    0.004531415377708493
+  ],
+  "bootstrap_resamples": 2000,
+  "seed": 20261227,
+  "interpretation": "Descriptive association only. Cohorts are defined by post-launch night behavior, so differences do not establish that night ordering caused daytime changes."
+}
