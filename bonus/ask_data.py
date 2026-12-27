@@ -102,9 +102,8 @@ def load_fact() -> pd.DataFrame:
 
 
 st.set_page_config(page_title="Ask Zippto data", page_icon="🌙", layout="centered")
-st.title("Ask the Zippto data")
-st.caption("Answers come from the cleaned, delivered-order report fact. The query scope is shown with every response.")
-st.markdown("Try: **What was night margin in Hyderabad?** · **How many daytime orders in week 3 for control?** · **What was on-time percentage in Mumbai at night?** · **What was night repeat rate?**")
+st.title("Zippto Night Owl report")
+st.caption("Cleaned, delivered-order results for the eight-week launch window. Use the filters to explore the report, or ask a metric question below.")
 
 if not FACT.exists():
     st.error("The report fact is missing. Run `python analysis_reports/build_model_fact.py` from the project root first.")
@@ -116,19 +115,143 @@ except Exception as exc:
     st.error(f"The report fact needs rebuilding: {exc}")
     st.stop()
 
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+st.sidebar.header("Report filters")
+city_options = ["All cities"] + sorted(fact["city"].dropna().unique().tolist())
+week_values = sorted(fact["week_start"].dropna().unique().tolist())
+week_options = ["All weeks"] + [pd.Timestamp(value).strftime("%Y-%m-%d") for value in week_values]
+band_options = ["All hours", "Night 00-03", "Day 04-23"]
+group_options = ["All groups"] + sorted(fact["experiment_group"].dropna().unique().tolist())
 
-question = st.chat_input("Ask about orders, sales, margin, service, or repeat")
-if question:
-    st.session_state.messages.append({"role": "user", "content": question})
-    with st.chat_message("user"):
-        st.markdown(question)
-    response, scope = answer(question, fact)
-    rendered = f"{response}\n\n**Scope:** {scope}"
-    st.session_state.messages.append({"role": "assistant", "content": rendered})
-    with st.chat_message("assistant"):
-        st.markdown(rendered)
+city_choice = st.sidebar.selectbox("City", city_options)
+week_choice = st.sidebar.selectbox(
+    "Week", week_options,
+    format_func=lambda value: value if value == "All weeks" else f"Week of {pd.Timestamp(value):%d %b}",
+)
+band_choice = st.sidebar.selectbox("Hour band", band_options)
+group_choice = st.sidebar.selectbox("Experiment group", group_options)
+
+view = fact
+if city_choice != "All cities":
+    view = view.loc[view["city"].eq(city_choice)]
+if week_choice != "All weeks":
+    view = view.loc[view["week_start"].eq(pd.Timestamp(week_choice))]
+if band_choice != "All hours":
+    view = view.loc[view["hour_band"].eq(band_choice)]
+if group_choice != "All groups":
+    view = view.loc[view["experiment_group"].eq(group_choice)]
+
+order_total = int(view["orders"].sum())
+if order_total:
+    net_gmv = float(view["net_gmv"].sum())
+    aov = float(view["gmv"].sum() / order_total)
+    margin = float(view["contribution_after_store_cost"].sum() / order_total)
+    timed = int(view["timed_orders"].sum())
+    on_time = float(view["on_time_orders"].sum() / timed * 100) if timed else None
+    night = view.loc[view["hour"].lt(4)]
+    customer_nights = night.groupby("customer_id")["orders"].sum()
+    repeat = float(customer_nights.ge(2).mean() * 100) if len(customer_nights) else None
+else:
+    net_gmv = aov = margin = 0.0
+    on_time = repeat = None
+
+tabs = st.tabs([
+    "Overview", "Deep dive", "Details & insights", "City drill-through",
+    "Week drill-through", "Experiment", "Forecast", "Ask the data",
+])
+
+with tabs[0]:
+    st.subheader("Performance")
+    kpis = st.columns(6)
+    kpis[0].metric("Delivered orders", f"{order_total:,}")
+    kpis[1].metric("Net GMV", f"₹{net_gmv:,.0f}")
+    kpis[2].metric("AOV", f"₹{aov:,.0f}")
+    kpis[3].metric("Contribution / order", f"₹{margin:,.2f}")
+    kpis[4].metric("On-time", "—" if on_time is None else f"{on_time:.1f}%")
+    kpis[5].metric("Night repeat", "—" if repeat is None else f"{repeat:.1f}%")
+    hourly = view.groupby("hour")["orders"].sum().reindex(range(24), fill_value=0)
+    st.markdown("**Orders by hour (IST)**")
+    st.bar_chart(hourly)
+
+with tabs[1]:
+    st.subheader("Orders by city and hour band")
+    city_band = view.groupby(["city", "hour_band"])["orders"].sum().unstack(fill_value=0)
+    st.bar_chart(city_band)
+    st.markdown("**Contribution per order by city and hour band**")
+    hourly_margin = view.groupby(["city", "hour_band"], as_index=False).agg(
+        orders=("orders", "sum"),
+        contribution=("contribution_after_store_cost", "sum"),
+    )
+    hourly_margin["contribution_per_order"] = hourly_margin["contribution"] / hourly_margin["orders"]
+    st.dataframe(hourly_margin, hide_index=True, use_container_width=True)
+
+with tabs[2]:
+    st.subheader("Details & insights")
+    margin_table = view.groupby(["city", "hour_band"], as_index=False).agg(
+        orders=("orders", "sum"),
+        net_gmv=("net_gmv", "sum"),
+        contribution=("contribution_after_store_cost", "sum"),
+    )
+    margin_table["contribution_per_order"] = margin_table["contribution"] / margin_table["orders"]
+    st.dataframe(margin_table, hide_index=True, use_container_width=True)
+
+with tabs[3]:
+    st.subheader("City drill-through")
+    drill_city = st.selectbox("Choose city", sorted(fact["city"].unique()), key="drill_city")
+    city_view = view.loc[view["city"].eq(drill_city)]
+    st.bar_chart(city_view.groupby("hour")["orders"].sum().reindex(range(24), fill_value=0))
+    st.dataframe(city_view.groupby(["week_start", "hour_band"], as_index=False).agg(
+        orders=("orders", "sum"), contribution=("contribution_after_store_cost", "sum")
+    ), hide_index=True, use_container_width=True)
+
+with tabs[4]:
+    st.subheader("Week drill-through")
+    drill_week = st.selectbox("Choose week", week_options[1:], key="drill_week")
+    week_view = view.loc[view["week_start"].eq(pd.Timestamp(drill_week))]
+    st.line_chart(week_view.groupby(["date", "hour_band"])["orders"].sum().unstack(fill_value=0))
+    st.dataframe(week_view.groupby(["city", "hour_band"], as_index=False).agg(
+        orders=("orders", "sum"), contribution=("contribution_after_store_cost", "sum")
+    ), hide_index=True, use_container_width=True)
+
+with tabs[5]:
+    st.subheader("Experiment readout")
+    effects_path = ROOT / "outputs" / "experiment" / "treatment_effects.csv"
+    weekly_path = ROOT / "outputs" / "experiment" / "weekly_novelty.csv"
+    if effects_path.exists():
+        st.dataframe(pd.read_csv(effects_path), hide_index=True, use_container_width=True)
+    else:
+        st.info("Run python experiments/readout.py to create the experiment results.")
+    if weekly_path.exists():
+        weekly = pd.read_csv(weekly_path)
+        if {"week", "control_orders_per_user", "free_delivery_orders_per_user"}.issubset(weekly.columns):
+            st.line_chart(weekly.set_index("week")[["control_orders_per_user", "free_delivery_orders_per_user"]])
+
+with tabs[6]:
+    st.subheader("Four-week night demand forecast")
+    forecast_path = ROOT / "outputs" / "forecast" / "night_demand_forecast_4_weeks.csv"
+    if forecast_path.exists():
+        forecast = pd.read_csv(forecast_path, parse_dates=["date"])
+        st.line_chart(forecast.pivot(index="date", columns="city", values="forecast_orders"))
+        metrics_path = ROOT / "outputs" / "forecast" / "forecast_metrics.json"
+        if metrics_path.exists():
+            st.json(pd.read_json(metrics_path, typ="series").to_dict())
+    else:
+        st.info("Forecast output is not present in the repository.")
+
+with tabs[7]:
+    st.subheader("Ask the data")
+    st.caption("Try: What was night margin in Hyderabad? · How many daytime orders in week 3 for control? · What was on-time percentage in Mumbai at night? · What was night repeat rate?")
+    if "messages" not in st.session_state:
+        st.session_state.messages = []
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+    question = st.chat_input("Ask about orders, sales, margin, service, or repeat")
+    if question:
+        st.session_state.messages.append({"role": "user", "content": question})
+        with st.chat_message("user"):
+            st.markdown(question)
+        response, scope = answer(question, fact)
+        rendered = f"{response}\n\n**Scope:** {scope}"
+        st.session_state.messages.append({"role": "assistant", "content": rendered})
+        with st.chat_message("assistant"):
+            st.markdown(rendered)

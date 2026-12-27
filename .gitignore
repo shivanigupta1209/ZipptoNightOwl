@@ -1,6 +1,7 @@
 
 # Local environments, editor state, and caches
 .venv/
+.venv_*/
 __pycache__/
 *.py[cod]
 .pytest_cache/
